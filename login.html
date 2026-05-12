@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Acceso Administrativo – PANH</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    body { background: var(--off-white); display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .login-card { background: var(--white); padding: 48px; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); width: 100%; max-width: 420px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<div class="login-card">
+  <img src="PAHN_logo.jpeg" alt="PANH" style="height:80px; width:80px; border-radius:50%; margin-bottom:24px; object-fit:cover;">
+  <h2 style="color:var(--navy); margin-bottom:8px;">Portal Administrativo</h2>
+  <p style="color:var(--gray-500); font-size:.9rem; margin-bottom:32px;">Solo personal autorizado de PANH.</p>
+  
+  <form onsubmit="handleLogin(event)">
+    <div class="form-group" style="text-align:left;">
+      <label>Usuario</label>
+      <input type="text" id="user" placeholder="admin" required style="width:100%; padding:12px; border-radius:var(--radius-md); border:1px solid var(--gray-200); margin-top:4px;">
+    </div>
+    <div class="form-group" style="text-align:left; margin-top:20px;">
+      <label>Contraseña</label>
+      <input type="password" id="pass" placeholder="••••••••" required style="width:100%; padding:12px; border-radius:var(--radius-md); border:1px solid var(--gray-200); margin-top:4px;">
+    </div>
+    <button type="submit" class="btn btn-navy" style="width:100%; margin-top:32px; padding:14px;">Iniciar Sesión</button>
+  </form>
+  
+  <p style="margin-top:24px; font-size:.8rem; color:var(--gray-400);">© 2026 PANH – Gestión de Plataforma</p>
+</div>
+
+<script>
+  function handleLogin(e) {
+    e.preventDefault();
+    const user = document.getElementById('user').value;
+    const pass = document.getElementById('pass').value;
+    
+    // Simple demo auth
+    if(user === 'admin' && pass === 'panh2026') {
+      sessionStorage.setItem('panh_admin', 'true');
+      window.location.href = 'admin.html';
+    } else {
+      alert('Credenciales incorrectas. Intenta con admin / panh2026');
+    }
+  }
+</script>
+
+</body>
+</html>

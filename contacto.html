@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto – PANH | Atención 24/7</title>
+  <meta name="description" content="Contáctanos para asesoría legal, apoyo psicológico o afiliación. Teléfono de emergencias: +51 949 433 000. Sede en Jesús María, Lima."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="PAHN_logo.jpeg" alt="PANH Logo"/>
+      <div class="nav-logo-text">PANH<span>Por Amor a Nuestros Hijos</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="legal.html">Eje Legal</a>
+      <a href="blog.html">Blog</a>
+      <a href="donativos.html">Donativos</a>
+      <a href="contacto.html" class="active btn btn-primary">Contáctanos</a>
+    </div>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><em>Contacto</em></div>
+    <h1>Atención 24/7</h1>
+    <p>Estamos disponibles para acompañarte en todo momento. Ninguna familia debe enfrentar esto sola.</p>
+  </div>
+</section>
+
+<!-- EMERGENCY BANNER -->
+<div style="background:var(--gold);padding:16px 0;">
+  <div class="container" style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+    <span style="color:var(--white);font-weight:700;font-size:1.1rem;">🚨 Línea de Emergencias:</span>
+    <a href="tel:+51949433000" style="color:var(--white);font-size:1.4rem;font-weight:800;font-family:'Inter',sans-serif;letter-spacing:.02em;">+51 949 433 000</a>
+    <span style="color:rgba(255,255,255,.8);font-size:.9rem;">Disponible todos los días, las 24 horas</span>
+  </div>
+</div>
+
+<!-- CONTACT INFO + FORM -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start;">
+
+      <!-- INFO -->
+      <div>
+        <div class="section-tag">Canales Oficiales</div>
+        <h2 class="section-title" style="margin-bottom:32px;">¿Cómo podemos ayudarte?</h2>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Teléfono de Emergencias</h4>
+            <a href="tel:+51949433000">+51 949 433 000</a>
+            <p style="font-size:.82rem;margin-top:4px;">Atención inmediata para casos urgentes, los 7 días de la semana.</p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Correo Institucional</h4>
+            <a href="mailto:padresporamoranuestroshijos@gmail.com">padresporamoranuestroshijos@gmail.com</a>
+            <p style="font-size:.82rem;margin-top:4px;">Respuesta en menos de 24 horas hábiles.</p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Sede Central</h4>
+            <p>Av. Máximo Abril N.º 540, Jesús María, Lima, Perú.</p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <h4>WhatsApp Directo</h4>
+            <a href="https://wa.me/51949433000?text=Hola%20PANH" target="_blank">+51 949 433 000</a>
+            <p style="font-size:.82rem;margin-top:4px;">Escríbenos directamente para atención inmediata.</p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon">🎵</div>
+          <div>
+            <h4>TikTok</h4>
+            <a href="https://www.tiktok.com/@poramoranuestroshijos.pe" target="_blank">@poramoranuestroshijos.pe</a>
+            <p style="font-size:.82rem;margin-top:4px;">Síguenos para información y recursos sobre derechos familiares.</p>
+          </div>
+        </div>
+
+        <a href="https://wa.me/51949433000?text=Hola%20PANH%2C%20necesito%20ayuda%20con%20un%20caso%20de%20obstrucción%20parental." target="_blank" class="btn btn-primary" style="margin-top:8px;width:100%;justify-content:center;">
+          💬 Escribir por WhatsApp ahora
+        </a>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div>
+        <div class="card" style="padding:40px;">
+          <h3 style="color:var(--navy);margin-bottom:8px;">Envíanos un mensaje</h3>
+          <p style="margin-bottom:28px;">Cuéntanos tu situación y nuestro equipo te orientará a la brevedad posible.</p>
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-nombre">Nombre completo *</label>
+                <input type="text" id="c-nombre" placeholder="Tu nombre" required/>
+              </div>
+              <div class="form-group">
+                <label for="c-tel">Teléfono</label>
+                <input type="tel" id="c-tel" placeholder="+51 9XX XXX XXX"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="c-email">Correo electrónico *</label>
+              <input type="email" id="c-email" placeholder="tu@correo.com" required/>
+            </div>
+            <div class="form-group">
+              <label for="c-asunto">Asunto</label>
+              <select id="c-asunto">
+                <option value="">Selecciona el motivo</option>
+                <option>Asesoría Legal</option>
+                <option>Apoyo Psicológico</option>
+                <option>Denunciar Obstrucción Parental</option>
+                <option>Afiliación a PANH</option>
+                <option>Voluntariado / Alianza</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="c-msg">Tu mensaje *</label>
+              <textarea id="c-msg" rows="5" placeholder="Describe brevemente tu situación o consulta..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              📨 Enviar mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFFILIATION FORM -->
+<section id="afiliacion" class="section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-tag">Membresía</div>
+      <h2 class="section-title">Formulario de Afiliación</h2>
+      <p class="section-lead">Únete a la red de familias que luchan por sus derechos. La afiliación es gratuita y te da acceso a todos nuestros recursos y servicios.</p>
+    </div>
+    <div style="max-width:760px;margin:0 auto;">
+      <div class="card" style="padding:40px;">
+        <form id="afiliacionForm" onsubmit="submitAfiliacion(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="a-nombre">Nombre(s) *</label>
+              <input type="text" id="a-nombre" placeholder="Nombres" required/>
+            </div>
+            <div class="form-group">
+              <label for="a-apellido">Apellidos *</label>
+              <input type="text" id="a-apellido" placeholder="Apellidos" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="a-dni">DNI *</label>
+              <input type="text" id="a-dni" placeholder="Número de DNI" required maxlength="8"/>
+            </div>
+            <div class="form-group">
+              <label for="a-tel">Teléfono *</label>
+              <input type="tel" id="a-tel" placeholder="+51 9XX XXX XXX" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="a-email">Correo electrónico *</label>
+            <input type="email" id="a-email" placeholder="tu@correo.com" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="a-distrito">Distrito</label>
+              <input type="text" id="a-distrito" placeholder="Distrito de residencia"/>
+            </div>
+            <div class="form-group">
+              <label for="a-situacion">Situación actual</label>
+              <select id="a-situacion">
+                <option value="">Selecciona</option>
+                <option>Proceso de tenencia</option>
+                <option>Régimen de visitas</option>
+                <option>Denuncia de violencia familiar</option>
+                <option>Alienación parental</option>
+                <option>Obstrucción parental</option>
+                <option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="a-hijos">Número de hijos involucrados</label>
+            <input type="number" id="a-hijos" placeholder="Ej: 2" min="1" max="20"/>
+          </div>
+          <div class="form-group">
+            <label for="a-descripcion">Descripción breve de tu caso</label>
+            <textarea id="a-descripcion" rows="4" placeholder="Cuéntanos brevemente tu situación para orientarte mejor..."></textarea>
+          </div>
+          <div style="background:var(--off-white);border-radius:var(--radius-md);padding:16px;margin-bottom:20px;">
+            <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:.88rem;color:var(--gray-700);">
+              <input type="checkbox" required style="width:auto;margin-top:3px;"/>
+              Acepto que mis datos sean utilizados únicamente para los fines de la Asociación Civil PANH y que puedo solicitar su eliminación en cualquier momento.
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:16px;">
+            ✅ Enviar solicitud de afiliación
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DENUNCIA -->
+<section id="denuncia" class="section" style="background:var(--white);">
+  <div class="container">
+    <div style="max-width:760px;margin:0 auto;">
+      <div class="section-tag">Denuncia Institucional</div>
+      <h2 class="section-title">Denunciar Instrumentalización del Sistema</h2>
+      <p style="margin-bottom:28px;">Si has sido víctima del uso malicioso de denuncias falsas o medidas de protección para separarte de tus hijos, queremos saberlo. Tu caso puede ayudar a cambiar el sistema.</p>
+      <div class="alert alert-warning" style="margin-bottom:28px;">
+        <div class="alert-icon">🔒</div>
+        <div><strong style="color:var(--navy);">Confidencialidad garantizada:</strong><p style="margin-top:4px;">Toda información compartida se maneja con estricta confidencialidad. Nunca revelamos datos personales sin tu consentimiento expreso.</p></div>
+      </div>
+      <div class="card" style="padding:40px;">
+        <form id="denunciaForm" onsubmit="submitContact(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="d-nombre">Nombre (puede ser anónimo)</label>
+              <input type="text" id="d-nombre" placeholder="Tu nombre o 'Anónimo'"/>
+            </div>
+            <div class="form-group">
+              <label for="d-tel">Teléfono de contacto</label>
+              <input type="tel" id="d-tel" placeholder="+51 9XX XXX XXX"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="d-juzgado">Juzgado o Fiscalía involucrada</label>
+            <input type="text" id="d-juzgado" placeholder="Ej: 3° Juzgado de Familia – Lima"/>
+          </div>
+          <div class="form-group">
+            <label for="d-desc">Describe la situación *</label>
+            <textarea id="d-desc" rows="6" placeholder="Describe cómo se ha instrumentalizado el sistema en tu caso..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-navy" style="width:100%;justify-content:center;">
+            📢 Enviar denuncia
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="mapa" class="section-sm" style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header center" style="margin-bottom:32px;">
+      <div class="section-tag">Sede Central</div>
+      <h2 class="section-title">Encuéntranos en Jesús María</h2>
+      <p>Av. Máximo Abril N.º 540, Jesús María, Lima, Perú.</p>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.3!2d-77.049!3d-12.071!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b0!2sAv.%20M%C3%A1ximo%20Abril%20540%2C%20Jes%C3%BAs%20Mar%C3%ADa!5e0!3m2!1ses!2spe!4v1"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Sede PANH – Jesús María, Lima">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px;"><img src="PAHN_logo.jpeg" alt="PANH" style="height:52px;width:52px;border-radius:50%;object-fit:cover;"/><div class="nav-logo-text" style="font-size:1.1rem;color:var(--white);">Asociación Civil<span style="color:rgba(255,255,255,.6);">Por Amor a Nuestros Hijos</span></div></div>
+        <p>Fundada en octubre de 2025. Av. Máximo Abril N.º 540, Jesús María, Lima, Perú.</p>
+      </div>
+      <div class="footer-col"><h5>Páginas</h5><ul><li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="legal.html">Eje Legal</a></li><li><a href="blog.html">Blog</a></li><li><a href="donativos.html">Donativos</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer-col"><h5>Formularios</h5><ul><li><a href="#afiliacion">Afiliación</a></li><li><a href="#denuncia">Denunciar</a></li><li><a href="contacto.html">Contacto General</a></li></ul></div>
+      <div class="footer-col"><h5>Contacto</h5><ul><li><a href="tel:+51949433000">+51 949 433 000</a></li><li><a href="mailto:padresporamoranuestroshijos@gmail.com">Gmail Institucional</a></li><li><a href="https://www.tiktok.com/@poramoranuestroshijos.pe" target="_blank">TikTok</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025–2026 PANH. Todos los derechos reservados.</p><p>Hecho con ❤️ para las familias del Perú</p></div>
+  </div>
+</footer>
+
+<a id="wa-float" href="https://wa.me/51949433000?text=Hola%20PANH" target="_blank" aria-label="WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mapa de Justicia Interactivo – PANH</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="PAHN_logo.jpeg" alt="PANH Logo"/>
+      <div class="nav-logo-text">PANH<span>Por Amor a Nuestros Hijos</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="legal.html">Eje Legal</a>
+      <a href="mapa.html" class="active">Mapa Judicial</a>
+      <a href="donativos.html">Donativos</a>
+      <a href="contacto.html" class="btn btn-primary">Contáctanos</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><em>Mapa Judicial</em></div>
+    <h1>Mapa de Justicia Interactivo</h1>
+    <p>Ubica los Juzgados de Familia y Fiscalías en Lima. Consulta el estado de carga procesal y obtén consejos para tu visita.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="dashboard-grid">
+      <aside class="sidebar-nav">
+        <h5>Filtrar Sedes</h5>
+        <a href="#" class="sidebar-link active" onclick="filterMap('all')">Todas las Sedes</a>
+        <a href="#" class="sidebar-link" onclick="filterMap('saturated')">🔴 Saturadas (Demora > 6 meses)</a>
+        <a href="#" class="sidebar-link" onclick="filterMap('normal')">🟡 Carga Media</a>
+        <a href="#" class="sidebar-link" onclick="filterMap('fast')">🟢 Celeridad Alta</a>
+        <hr style="margin:20px 0; border:0; border-top:1px solid var(--gray-100);">
+        <h5>Distritos Judiciales</h5>
+        <a href="#" class="sidebar-link">Lima Centro</a>
+        <a href="#" class="sidebar-link">Lima Norte</a>
+        <a href="#" class="sidebar-link">Lima Sur / Este</a>
+      </aside>
+      
+      <main>
+        <div id="justice-map"></div>
+        <div class="alert alert-info" style="margin-top:20px;">
+          <div class="alert-icon">ℹ️</div>
+          <p><strong>Nota:</strong> Los datos de saturación son estimados basados en reportes de afiliados de PANH y carga procesal pública del PJ.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+<script>
+  // Initialize Map
+  const map = L.map('justice-map').setView([-12.046374, -77.042793], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+
+  const sedes = [
+    { name: "Corte Superior de Justicia - Lima Centro", lat: -12.0549, lng: -77.0366, status: "saturated", info: "Saturación Crítica. Tiempo prom. audiencia: 8-12 meses.", address: "Av. Abancay cdra 5" },
+    { name: "Juzgados de Familia - Jesús María", lat: -12.0728, lng: -77.0436, status: "normal", info: "Carga Moderada. Tiempo prom. audiencia: 4-6 meses.", address: "Jr. Nazca 400" },
+    { name: "Fiscalía de Familia - Cercado", lat: -12.0494, lng: -77.0315, status: "saturated", info: "Alta demanda de medidas de protección.", address: "Av. Abancay 491" },
+    { name: "Corte de Lima Norte - Independencia", lat: -11.9922, lng: -77.0619, status: "saturated", info: "Saturación muy alta. Recomendamos seguimiento diario.", address: "Av. Carlos Izaguirre 176" }
+  ];
+
+  const markers = [];
+  sedes.forEach(s => {
+    const color = s.status === 'saturated' ? 'red' : (s.status === 'normal' ? 'orange' : 'green');
+    const marker = L.circleMarker([s.lat, s.lng], {
+      radius: 10,
+      fillColor: color,
+      color: "#fff",
+      weight: 2,
+      opacity: 1,
+      fillOpacity: 0.8
+    }).addTo(map);
+    
+    marker.bindPopup(`
+      <div style="font-family:'Inter',sans-serif;">
+        <strong style="display:block;margin-bottom:4px;color:var(--navy);">${s.name}</strong>
+        <p style="font-size:12px;margin-bottom:8px;color:var(--gray-600);">${s.address}</p>
+        <span class="badge ${s.status === 'saturated' ? 'badge-rose' : 'badge-gold'}" style="margin-bottom:8px;display:inline-block;">${s.status.toUpperCase()}</span>
+        <p style="font-size:13px;line-height:1.4;">${s.info}</p>
+        <a href="contacto.html" style="font-size:12px;color:var(--gold);font-weight:600;">Reportar saturación →</a>
+      </div>
+    `);
+    markers.push({ el: marker, status: s.status });
+  });
+
+  function filterMap(status) {
+    markers.forEach(m => {
+      if (status === 'all' || m.status === status) {
+        map.addLayer(m.el);
+      } else {
+        map.removeLayer(m.el);
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

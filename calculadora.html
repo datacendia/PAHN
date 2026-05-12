@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora de Pensión Alimentaria | PANH</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="PAHN_logo.jpeg" alt="PANH Logo"/>
+      <div class="nav-logo-text">PANH<span>Por Amor a Nuestros Hijos</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="calculadora.html" class="active">Calculadora</a>
+      <a href="legal.html">Eje Legal</a>
+      <a href="contacto.html" class="btn btn-primary">Contáctanos</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><em>Calculadora</em></div>
+    <h1>Calculadora de Pensión Alimentaria</h1>
+    <p>Obtén un estimado del monto de pensión basado en los criterios estándar del sistema judicial peruano.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--off-white);">
+  <div class="container" style="max-width:850px;">
+    
+    <!-- ETHICAL PREAMBLE -->
+    <div class="dashboard-card" style="border-left: 4px solid var(--royal); margin-bottom: 32px;">
+      <h4 style="color:var(--navy);">Nuestro Compromiso: La Responsabilidad Primero</h4>
+      <p style="font-size:.9rem; margin-top:12px;">En PANH, defendemos el vínculo parental, pero nuestra prioridad absoluta es el <strong>interés superior del niño</strong>. Creemos firmemente que la pensión alimentaria no es solo un deber legal, sino un acto de amor y responsabilidad fundamental.</p>
+      <p style="font-size:.9rem; margin-top:8px;"><em>Esta herramienta es únicamente para fines informativos y busca promover la transparencia y el cumplimiento justo de las obligaciones familiares.</em></p>
+    </div>
+
+    <div class="calc-card">
+      <form id="pensionForm" onsubmit="calculatePension(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ingresos Mensuales Netos (Soles)</label>
+            <input type="number" id="income" placeholder="S/ 3000" required/>
+            <small style="color:var(--gray-500);">Incluye gratificaciones y otros beneficios.</small>
+          </div>
+          <div class="form-group">
+            <label>Número de Hijos</label>
+            <select id="children" required>
+              <option value="1">1 Hijo</option>
+              <option value="2">2 Hijos</option>
+              <option value="3">3 Hijos o más</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group" style="margin-top:20px;">
+          <label>¿Existen otras cargas familiares legales?</label>
+          <select id="others">
+            <option value="no">No</option>
+            <option value="yes">Sí (Otros hijos o padres dependientes registrados)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-navy" style="width:100%; margin-top:24px;">Calcular Estimado Referencial</button>
+      </form>
+
+      <div id="resultBox" class="calc-result" style="display:none;">
+        <h3 style="color:var(--navy);">Resultado Estimado</h3>
+        <div id="pensionValue" style="font-size:2.5rem; font-weight:800; color:var(--royal); margin:12px 0;">S/ 0.00</div>
+        <p style="font-size:.85rem; color:var(--gray-600); line-height:1.5;">Este monto es una aproximación técnica. El Juez de Familia evaluará el <strong>estado de necesidad</strong> del niño y la <strong>capacidad económica</strong> del obligado.</p>
+      </div>
+
+      <div class="alert alert-info" style="margin-top:32px; border-color: var(--royal);">
+        <div class="alert-icon">⚖️</div>
+        <p style="font-size:.85rem;"><strong>Aviso de Cumplimiento:</strong> PANH no brinda asesoría a personas que busquen evadir de manera dolosa su responsabilidad alimentaria. La defensa del vínculo parental exige, como requisito ético, el cumplimiento de los deberes de asistencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+<script>
+  function calculatePension(e) {
+    e.preventDefault();
+    const income = parseFloat(document.getElementById('income').value);
+    const children = parseInt(document.getElementById('children').value);
+    const others = document.getElementById('others').value;
+    
+    let percentage = 0;
+    
+    // Logic based on common Peruvian judicial criteria
+    if(children === 1) {
+      percentage = others === 'yes' ? 20 : 30;
+    } else if (children === 2) {
+      percentage = others === 'yes' ? 35 : 45;
+    } else {
+      percentage = others === 'yes' ? 50 : 60;
+    }
+    
+    const result = income * (percentage / 100);
+    
+    document.getElementById('resultBox').style.display = 'block';
+    document.getElementById('pensionValue').textContent = `S/ ${result.toLocaleString('es-PE', { minimumFractionDigits: 2 })}`;
+    document.getElementById('percVal').textContent = percentage;
+    
+    // Smooth scroll to result
+    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+
+</body>
+</html>

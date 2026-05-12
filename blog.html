@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog de Especialistas – PANH</title>
+  <meta name="description" content="Artículos escritos por abogados y psicólogos aliados sobre derecho de familia, alienación parental y bienestar infantil en el Perú."/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .blog-hero-card {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      border-radius: var(--radius-xl); overflow: hidden;
+      box-shadow: var(--shadow-lg); margin-bottom: 48px;
+    }
+    .blog-hero-card .hero-img {
+      min-height: 380px;
+      background: linear-gradient(135deg, var(--navy) 0%, #2d3a6b 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 6rem;
+    }
+    .blog-hero-card .hero-body {
+      background: var(--white); padding: 48px 40px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+    .filter-btn {
+      padding: 8px 20px; border-radius: 99px; border: 1.5px solid var(--gray-200);
+      background: var(--white); font-family: 'Inter', sans-serif; font-size: .85rem;
+      font-weight: 500; cursor: pointer; transition: var(--transition); color: var(--gray-700);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+    }
+    .author-chip { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .author-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 800; color: var(--white); font-family: 'Inter', sans-serif;
+    }
+    .author-chip span { font-size: .85rem; color: var(--gray-700); }
+    .author-chip strong { display: block; font-size: .88rem; color: var(--navy); }
+    @media (max-width: 700px) {
+      .blog-hero-card { grid-template-columns: 1fr; }
+      .blog-hero-card .hero-img { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="PAHN_logo.jpeg" alt="PANH Logo"/>
+      <div class="nav-logo-text">PANH<span>Por Amor a Nuestros Hijos</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="legal.html">Eje Legal</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="donativos.html">Donativos</a>
+      <a href="contacto.html" class="btn btn-primary">Contáctanos</a>
+    </div>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><em>Blog de Especialistas</em></div>
+    <h1>Conocimiento que libera</h1>
+    <p>Artículos escritos por abogados, psicólogos y especialistas en derechos de familia. Información rigurosa para familias que necesitan orientación.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--off-white);">
+  <div class="container">
+
+    <!-- FEATURED POST -->
+    <div class="blog-hero-card">
+      <div class="hero-img" style="background: url('img/legal.png'); background-size: cover; background-position: center;"></div>
+      <div class="hero-body">
+        <span class="badge badge-gold" style="margin-bottom:12px;align-self:flex-start;">Artículo Destacado</span>
+        <p class="blog-tag">Derecho de Familia</p>
+        <h2 style="color:var(--navy);font-size:1.8rem;margin-bottom:16px;">¿Qué es la obstrucción parental y cómo te afecta legalmente?</h2>
+        <p style="font-size:.95rem;margin-bottom:20px;">Un análisis exhaustivo sobre las conductas que constituyen obstrucción parental bajo la legislación peruana, las acciones legales disponibles y cómo proteger el vínculo con tus hijos durante un proceso judicial.</p>
+        <div class="author-chip">
+          <div class="author-avatar" style="background:var(--navy);">HC</div>
+          <div><strong>Henrry de la Cruz Arana</strong><span>Presidente PANH · Mayo 2026</span></div>
+        </div>
+        <a href="#" class="btn btn-navy" style="margin-top:24px;align-self:flex-start;">Leer artículo completo →</a>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPosts(this,'all')">Todos</button>
+      <button class="filter-btn" onclick="filterPosts(this,'legal')">Derecho de Familia</button>
+      <button class="filter-btn" onclick="filterPosts(this,'psico')">Psicología Infantil</button>
+      <button class="filter-btn" onclick="filterPosts(this,'stats')">Estadística</button>
+      <button class="filter-btn" onclick="filterPosts(this,'legis')">Legislación</button>
+    </div>
+
+    <!-- BLOG GRID -->
+    <div class="grid-3" id="blogGrid">
+
+      <article class="card blog-card" data-cat="stats">
+        <img src="img/statistics.png" alt="Stats" class="blog-img"/>
+        <div class="card-body">
+          <p class="blog-tag">Estadística</p>
+          <h4>El 92.19% de casos: cuando los números revelan una crisis del sistema</h4>
+          <p style="font-size:.88rem;margin-top:8px;">Desglose de la data oficial del Ministerio Público sobre la tasa de no formalización de denuncias de violencia familiar y sus consecuencias reales.</p>
+          <div class="author-chip" style="margin-top:12px;">
+            <div class="author-avatar" style="background:var(--sky);font-size:.65rem;">JL</div>
+            <div><strong>Juan Laguna Ramos</strong><span>Tesorero PANH · Abril 2026</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card blog-card" data-cat="psico">
+        <img src="img/psychology.png" alt="Psychology" class="blog-img"/>
+        <div class="card-body">
+          <p class="blog-tag">Psicología Infantil</p>
+          <h4>Alienación parental: las secuelas invisibles en la niñez</h4>
+          <p style="font-size:.88rem;margin-top:8px;">El impacto emocional y conductual en niños expuestos a manipulación deliberada contra un progenitor: síntomas, diagnóstico y abordaje terapéutico.</p>
+          <div class="author-chip" style="margin-top:12px;">
+            <div class="author-avatar" style="background:var(--rose);font-size:.65rem;">ET</div>
+            <div><strong>Edwin Tapia Reyna</strong><span>Vocal de Bienestar · Marzo 2026</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card blog-card" data-cat="legis">
+        <img src="img/legislation.png" alt="Legislation" class="blog-img"/>
+        <div class="card-body">
+          <p class="blog-tag">Legislación</p>
+          <h4>PL 11561: por qué necesitamos sancionar las denuncias falsas</h4>
+          <p style="font-size:.88rem;margin-top:8px;">Análisis técnico del Proyecto de Ley 11561/2024-CR, su fundamento constitucional y el impacto que tendría en la reforma del sistema de justicia familiar.</p>
+          <div class="author-chip" style="margin-top:12px;">
+            <div class="author-avatar" style="background:var(--gold);font-size:.65rem;">CA</div>
+            <div><strong>Christiam de la Torre</strong><span>Vicepresidente PANH · Febrero 2026</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card blog-card" data-cat="legal">
+        <img src="https://images.unsplash.com/photo-1484981138541-3d074aa97716?auto=format&fit=crop&q=80&w=800" alt="Family" class="blog-img"/>
+        <div class="card-body">
+          <p class="blog-tag">Derecho de Familia</p>
+          <h4>Régimen de visitas: cómo solicitar y hacer cumplir el tuyo</h4>
+          <p style="font-size:.88rem;margin-top:8px;">Guía paso a paso para solicitar un régimen de visitas ante el juzgado de familia, los plazos legales y qué hacer si el otro progenitor lo incumple.</p>
+          <div class="author-chip" style="margin-top:12px;">
+            <div class="author-avatar" style="background:var(--navy);font-size:.65rem;">HC</div>
+            <div><strong>Henrry de la Cruz Arana</strong><span>Presidente PANH · Enero 2026</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card blog-card" data-cat="psico">
+        <img src="https://images.unsplash.com/photo-1544717297-fa208990666d?auto=format&fit=crop&q=80&w=800" alt="Communication" class="blog-img"/>
+        <div class="card-body">
+          <p class="blog-tag">Psicología Infantil</p>
+          <h4>Cómo hablarle a tu hijo sobre la separación sin causarle daño</h4>
+          <p style="font-size:.88rem;margin-top:8px;">Pautas basadas en evidencia para que los padres puedan comunicar el proceso de separación de manera que preserve la salud emocional de los menores.</p>
+          <div class="author-chip" style="margin-top:12px;">
+            <div class="author-avatar" style="background:var(--rose);font-size:.65rem;">ET</div>
+            <div><strong>Edwin Tapia Reyna</strong><span>Vocal de Bienestar · Enero 2026</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card blog-card" data-cat="legal">
+        <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&q=80&w=800" alt="Justice" class="blog-img"/>
+        <div class="card-body">
+          <p class="blog-tag">Derecho de Familia</p>
+          <h4>Medidas de protección bajo la Ley 30364: lo que debes saber</h4>
+          <p style="font-size:.88rem;margin-top:8px;">Explicación clara de cómo funcionan las medidas de protección, sus plazos, el proceso de audiencia y los recursos legales disponibles si fuiste afectado injustamente.</p>
+          <div class="author-chip" style="margin-top:12px;">
+            <div class="author-avatar" style="background:var(--sage);font-size:.65rem;">VZ</div>
+            <div><strong>Vladimir Zeballos Rojas</strong><span>Secretario PANH · Dic. 2025</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card blog-card" data-cat="legis">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2923216?auto=format&fit=crop&q=80&w=800" alt="Agreement" class="blog-img"/>
+        <div class="card-body">
+          <p class="blog-tag">Legislación</p>
+          <h4>Coparentalidad en el Perú: ¿qué dice la ley y qué falta?</h4>
+          <p style="font-size:.88rem;margin-top:8px;">Revisión del marco legal vigente sobre tenencia compartida y coparentalidad, comparado con estándares internacionales y las brechas pendientes de atender.</p>
+          <div class="author-chip" style="margin-top:12px;">
+            <div class="author-avatar" style="background:var(--gold);font-size:.65rem;">LL</div>
+            <div><strong>Luis Larrea Miñope</strong><span>Vocal de Comunicaciones · Nov. 2025</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card blog-card" data-cat="stats">
+        <img src="https://images.unsplash.com/photo-1454165833767-027ee6a7c4a1?auto=format&fit=crop&q=80&w=800" alt="Workload" class="blog-img"/>
+        <div class="card-body">
+          <p class="blog-tag">Estadística</p>
+          <h4>Saturación judicial: ¿cuánto demora realmente un caso de familia?</h4>
+          <p style="font-size:.88rem;margin-top:8px;">Análisis de los tiempos promedio de resolución en los juzgados de familia de Lima y provincias, y su impacto en el bienestar de los menores involucrados.</p>
+          <div class="author-chip" style="margin-top:12px;">
+            <div class="author-avatar" style="background:var(--sky);font-size:.65rem;">JL</div>
+            <div><strong>Juan Laguna Ramos</strong><span>Tesorero PANH · Oct. 2025</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card blog-card" data-cat="psico">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=800" alt="Peace" class="blog-img"/>
+        <div class="card-body">
+          <p class="blog-tag">Psicología Infantil</p>
+          <h4>Control emocional en procesos legales: herramientas para padres</h4>
+          <p style="font-size:.88rem;margin-top:8px;">Técnicas validadas clínicamente para manejar la ansiedad, el duelo y la frustración durante procesos judiciales prolongados sin afectar tu capacidad parental.</p>
+          <div class="author-chip" style="margin-top:12px;">
+            <div class="author-avatar" style="background:var(--rose);font-size:.65rem;">ET</div>
+            <div><strong>Edwin Tapia Reyna</strong><span>Vocal de Bienestar · Oct. 2025</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /blogGrid -->
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-strip">
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;">
+    <div>
+      <h3>Boletín Familiar PANH</h3>
+      <p>Recibe nuestros nuevos artículos, avances legislativos y recursos legales directamente en tu correo.</p>
+    </div>
+    <form class="newsletter-form" id="newsletterForm" onsubmit="submitNewsletter(event)">
+      <input type="email" id="nlEmail" placeholder="Tu correo electrónico" required aria-label="Correo electrónico"/>
+      <button type="submit" class="btn btn-white">Suscribirme</button>
+    </form>
+  </div>
+</div>
+
+<!-- WRITE FOR US -->
+<section class="section" style="background:var(--white);">
+  <div class="container" style="max-width:760px;text-align:center;">
+    <div class="section-tag">Colabora</div>
+    <h2 class="section-title">¿Eres especialista en derecho de familia o psicología?</h2>
+    <p style="margin-bottom:28px;">PANH busca constantemente abogados, psicólogos y trabajadores sociales que quieran contribuir con artículos, orientar a familias afectadas o participar en nuestros seminarios.</p>
+    <a href="contacto.html?asunto=colaboracion" class="btn btn-navy">Escribir al equipo editorial</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px;"><img src="PAHN_logo.jpeg" alt="PANH" style="height:52px;width:52px;border-radius:50%;object-fit:cover;"/><div class="nav-logo-text" style="font-size:1.1rem;color:var(--white);">Asociación Civil<span style="color:rgba(255,255,255,.6);">Por Amor a Nuestros Hijos</span></div></div>
+        <p>Fundada en octubre de 2025. Av. Máximo Abril N.º 540, Jesús María, Lima, Perú.</p>
+      </div>
+      <div class="footer-col"><h5>Páginas</h5><ul><li><a href="index.html">Inicio</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="legal.html">Eje Legal</a></li><li><a href="blog.html">Blog</a></li><li><a href="donativos.html">Donativos</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="footer-col"><h5>Categorías</h5><ul><li><a href="#">Derecho de Familia</a></li><li><a href="#">Psicología Infantil</a></li><li><a href="#">Estadística</a></li><li><a href="#">Legislación</a></li></ul></div>
+      <div class="footer-col"><h5>Contacto</h5><ul><li><a href="tel:+51949433000">+51 949 433 000</a></li><li><a href="mailto:padresporamoranuestroshijos@gmail.com">Gmail Institucional</a></li><li><a href="https://www.tiktok.com/@poramoranuestroshijos.pe" target="_blank">TikTok</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025–2026 PANH. Todos los derechos reservados.</p><p>Hecho con ❤️ para las familias del Perú</p></div>
+  </div>
+</footer>
+
+<a id="wa-float" href="https://wa.me/51949433000?text=Hola%20PANH" target="_blank" aria-label="WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script src="js/main.js"></script>
+<script>
+function filterPosts(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#blogGrid article').forEach(a => {
+    a.style.display = (cat === 'all' || a.dataset.cat === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

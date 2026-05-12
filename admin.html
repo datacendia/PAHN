@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel de Control – PANH</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    body { background: #f0f2f5; }
+    .admin-header { background: var(--navy); color: var(--white); padding: 12px 0; }
+    .admin-nav { background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 0; }
+    .admin-nav .container { display: flex; gap: 32px; }
+    .admin-nav a { padding: 16px 0; color: var(--gray-600); text-decoration: none; font-size: .9rem; font-weight: 600; border-bottom: 2px solid transparent; transition: var(--transition); }
+    .admin-nav a.active { color: var(--navy); border-bottom-color: var(--gold); }
+    .dashboard-card { background: var(--white); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .stat-mini { padding: 20px; background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--gray-100); }
+  </style>
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <img src="PAHN_logo.jpeg" alt="PANH" style="height:32px; width:32px; border-radius:50%;">
+      <span style="font-weight:700; letter-spacing:1px;">PANH ADMIN</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:20px; font-size:.85rem;">
+      <span>Hola, <strong>Admin</strong></span>
+      <a href="index.html" class="btn btn-white" style="padding:6px 12px; font-size:.75rem;">Ver Sitio</a>
+      <a href="#" onclick="logout()" style="color:var(--gold);">Cerrar Sesión</a>
+    </div>
+  </div>
+</header>
+
+<nav class="admin-nav">
+  <div class="container">
+    <a href="#" class="active" onclick="showTab('resumen')">Resumen</a>
+    <a href="#" onclick="showTab('blog')">Gestión Blog</a>
+    <a href="#" onclick="showTab('eventos')">Eventos</a>
+    <a href="#" onclick="showTab('mapa')">Mapa Judicial</a>
+    <a href="#" onclick="showTab('afiliados')">Afiliados</a>
+  </div>
+</nav>
+
+<section class="section">
+  <div class="container">
+    
+    <!-- TAB: RESUMEN -->
+    <div id="tab-resumen" class="admin-tab">
+      <div class="grid-4" style="margin-bottom:32px;">
+        <div class="stat-mini">
+          <span style="font-size:.75rem; color:var(--gray-500); text-transform:uppercase;">Afiliados Totales</span>
+          <h2 style="color:var(--navy); margin:4px 0;">524</h2>
+          <span style="font-size:.7rem; color:var(--sage);">↑ 12% este mes</span>
+        </div>
+        <div class="stat-mini">
+          <span style="font-size:.75rem; color:var(--gray-500); text-transform:uppercase;">Visitas al Sitio</span>
+          <h2 style="color:var(--navy); margin:4px 0;">3,842</h2>
+          <span style="font-size:.7rem; color:var(--gold);">Impacto ALTO</span>
+        </div>
+        <div class="stat-mini">
+          <span style="font-size:.75rem; color:var(--gray-500); text-transform:uppercase;">Nuevas Consultas</span>
+          <h2 style="color:var(--navy); margin:4px 0;">18</h2>
+          <span style="font-size:.7rem; color:var(--rose);">Pendientes: 5</span>
+        </div>
+        <div class="stat-mini">
+          <span style="font-size:.75rem; color:var(--gray-500); text-transform:uppercase;">Donativos (Mayo)</span>
+          <h2 style="color:var(--navy); margin:4px 0;">S/ 4,250</h2>
+          <span style="font-size:.7rem; color:var(--gray-400);">Meta: 85%</span>
+        </div>
+      </div>
+      
+      <div class="dashboard-card">
+        <h4>Actividad Reciente</h4>
+        <table style="width:100%; border-collapse:collapse; margin-top:16px; font-size:.9rem;">
+          <tr style="border-bottom:1px solid var(--gray-100); color:var(--gray-500);">
+            <th style="text-align:left; padding:12px;">Usuario / Acción</th>
+            <th style="text-align:left; padding:12px;">Sección</th>
+            <th style="text-align:left; padding:12px;">Fecha</th>
+            <th style="text-align:right; padding:12px;">Estado</th>
+          </tr>
+          <tr>
+            <td style="padding:12px;">Juan P. - Nueva Afiliación</td>
+            <td style="padding:12px;">Afiliados</td>
+            <td style="padding:12px;">Hoy, 10:45 AM</td>
+            <td style="padding:12px; text-align:right;"><span class="badge badge-sage">Procesado</span></td>
+          </tr>
+          <tr>
+            <td style="padding:12px;">Admin - Nuevo Artículo: "PL 11561"</td>
+            <td style="padding:12px;">Blog</td>
+            <td style="padding:12px;">Ayer, 03:20 PM</td>
+            <td style="padding:12px; text-align:right;"><span class="badge badge-gold">Publicado</span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: BLOG -->
+    <div id="tab-blog" class="admin-tab" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <h3>Administrar Artículos</h3>
+        <button class="btn btn-navy" onclick="alert('Funcionalidad de editor CMS en desarrollo para producción.')">+ Nuevo Artículo</button>
+      </div>
+      <div class="dashboard-card">
+        <p style="color:var(--gray-500);">Aquí podrás editar los artículos que aparecen en la sección de Blog.</p>
+        <!-- Blog management UI would go here -->
+      </div>
+    </div>
+
+    <!-- OTHER TABS PLACEHOLDERS -->
+    <div id="tab-eventos" class="admin-tab" style="display:none;"><h3>Gestión de Eventos</h3><div class="dashboard-card">Editor de calendario próximamente.</div></div>
+    <div id="tab-mapa" class="admin-tab" style="display:none;"><h3>Mapa Judicial</h3><div class="dashboard-card">Configuración de marcadores y estados de saturación.</div></div>
+    <div id="tab-afiliados" class="admin-tab" style="display:none;"><h3>Base de Datos de Afiliados</h3><div class="dashboard-card">Acceso restringido a la base de datos de socios de PANH.</div></div>
+
+  </div>
+</section>
+
+<script>
+  // Auth Check
+  if(sessionStorage.getItem('panh_admin') !== 'true') {
+    window.location.href = 'login.html';
+  }
+
+  function logout() {
+    sessionStorage.removeItem('panh_admin');
+    window.location.href = 'login.html';
+  }
+
+  function showTab(tab) {
+    document.querySelectorAll('.admin-tab').forEach(t => t.style.display = 'none');
+    document.querySelectorAll('.admin-nav a').forEach(a => a.classList.remove('active'));
+    
+    document.getElementById('tab-' + tab).style.display = 'block';
+    event.currentTarget.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

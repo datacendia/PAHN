@@ -1,0 +1,21 @@
+{
+  "name": "PANH - Por Amor a Nuestros Hijos",
+  "short_name": "PANH",
+  "description": "Defensa del vínculo parental y justicia familiar.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f8faff",
+  "theme_color": "#21293c",
+  "icons": [
+    {
+      "src": "PAHN_logo.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "PAHN_logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

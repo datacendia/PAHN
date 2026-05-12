@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Caso – Tracker de Justicia | PANH</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .milestone-list { position: relative; padding-left: 32px; }
+    .milestone-list::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--gray-100); }
+    .milestone-item { position: relative; margin-bottom: 24px; padding: 16px; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+    .milestone-dot { position: absolute; left: -22px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 2px solid var(--white); }
+  </style>
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="PAHN_logo.jpeg" alt="PANH Logo"/>
+      <div class="nav-logo-text">PANH<span>Por Amor a Nuestros Hijos</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Inicio</a>
+      <a href="tracker.html" class="active">Mi Caso</a>
+      <a href="legal.html">Eje Legal</a>
+      <a href="contacto.html" class="btn btn-primary">Contáctanos</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><em>Case Tracker</em></div>
+    <h1>Mi Caso – Seguimiento de Justicia</h1>
+    <p>Organiza tus hitos legales, guarda recordatorios y accede directamente a la consulta de expedientes del Poder Judicial.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="dashboard-grid">
+      <aside class="sidebar-nav">
+        <h5>Atajos Rápidos</h5>
+        <a href="https://cej.pj.gob.pe/cej/forms/busquedaform.html" target="_blank" class="btn btn-navy" style="width:100%;margin-bottom:16px;">🔎 Consultar en PJ</a>
+        <hr style="margin:20px 0; border:0; border-top:1px solid var(--gray-100);">
+        <h5>Mi Tablero</h5>
+        <a href="#" class="sidebar-link active">Línea de Tiempo</a>
+        <a href="#" class="sidebar-link">Documentos</a>
+        <a href="#" class="sidebar-link">Recordatorios</a>
+      </aside>
+
+      <main>
+        <div class="card" style="padding:24px; margin-bottom:32px;">
+          <h4>Añadir Hito</h4>
+          <form id="milestoneForm" onsubmit="addMilestone(event)" style="display:grid; grid-template-columns: 1fr 1fr auto; gap:12px; margin-top:16px; align-items:end;">
+            <div>
+              <label style="font-size:.8rem;color:var(--gray-500);">Evento / Hito</label>
+              <input type="text" id="mName" placeholder="Ej. Audiencia de Visitas" required class="chat-input" style="width:100%;">
+            </div>
+            <div>
+              <label style="font-size:.8rem;color:var(--gray-500);">Fecha</label>
+              <input type="date" id="mDate" required class="chat-input" style="width:100%;">
+            </div>
+            <button type="submit" class="btn btn-navy">Añadir</button>
+          </form>
+        </div>
+
+        <div id="milestoneTimeline" class="milestone-list">
+          <!-- Milestones will appear here -->
+        </div>
+
+        <div id="emptyState" style="text-align:center; padding:48px 24px; border:2px dashed var(--gray-200); border-radius:var(--radius-lg); color:var(--gray-400);">
+          <p>No tienes hitos registrados aún. Añade uno para comenzar a trackear tu caso.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+<script>
+  function loadMilestones() {
+    const list = JSON.parse(localStorage.getItem('panh_milestones') || '[]');
+    const container = document.getElementById('milestoneTimeline');
+    const empty = document.getElementById('emptyState');
+    
+    if(list.length === 0) {
+      container.style.display = 'none';
+      empty.style.display = 'block';
+      return;
+    }
+    
+    empty.style.display = 'none';
+    container.style.display = 'block';
+    container.innerHTML = '';
+    
+    // Sort by date
+    list.sort((a,b) => new Date(a.date) - new Date(b.date));
+    
+    list.forEach((m, index) => {
+      const item = document.createElement('div');
+      item.className = 'milestone-item';
+      item.innerHTML = `
+        <div class="milestone-dot"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:.8rem; font-weight:700; color:var(--gold);">${m.date}</span>
+          <button onclick="deleteMilestone(${index})" style="background:none;border:none;color:var(--rose);cursor:pointer;font-size:.8rem;">Eliminar</button>
+        </div>
+        <h5 style="margin:8px 0;">${m.name}</h5>
+      `;
+      container.appendChild(item);
+    });
+  }
+
+  function addMilestone(e) {
+    e.preventDefault();
+    const name = document.getElementById('mName').value;
+    const date = document.getElementById('mDate').value;
+    
+    const list = JSON.parse(localStorage.getItem('panh_milestones') || '[]');
+    list.push({ name, date });
+    localStorage.setItem('panh_milestones', JSON.stringify(list));
+    
+    e.target.reset();
+    loadMilestones();
+  }
+
+  function deleteMilestone(index) {
+    const list = JSON.parse(localStorage.getItem('panh_milestones') || '[]');
+    list.splice(index, 1);
+    localStorage.setItem('panh_milestones', JSON.stringify(list));
+    loadMilestones();
+  }
+
+  window.onload = loadMilestones;
+</script>
+
+</body>
+</html>
