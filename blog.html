@@ -277,5 +277,15 @@ function filterPosts(btn, cat) {
   });
 }
 </script>
+  <!-- UX COMPONENTS -->
+  <div id="cookieBanner">
+    <p>Utilizamos cookies para asegurar que damos la mejor experiencia al usuario en nuestra web.</p>
+    <div class="cookie-btns">
+      <button class="btn btn-navy" onclick="acceptCookies()">Aceptar</button>
+      <a href="privacidad.html" class="btn btn-outline">Ver más</a>
+    </div>
+  </div>
+  <div id="scrollProgress" style="position:fixed;top:0;left:0;height:4px;background:var(--royal);z-index:1001;transition:width 0.1s;"></div>
+  <div id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
 </body>
 </html>

@@ -7,6 +7,20 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+// ===== COOKIE MANAGEMENT =====
+function acceptCookies() {
+  localStorage.setItem('panh_cookies_accepted', 'true');
+  const banner = document.getElementById('cookieBanner');
+  if (banner) banner.classList.remove('show');
+}
+
+function checkCookies() {
+  if (!localStorage.getItem('panh_cookies_accepted')) {
+    const banner = document.getElementById('cookieBanner');
+    if (banner) setTimeout(() => banner.classList.add('show'), 2000);
+  }
+}
+
 // ===== TOAST NOTIFICATIONS =====
 function showToast(message, type = 'success') {
   let container = document.querySelector('.toast-container');
@@ -100,23 +114,53 @@ revealEls.forEach(el => {
   revealObserver.observe(el);
 });
 
-// ===== CONTACT FORM =====
-// TIP: For production, connect this to a service like Formspree or EmailJS
-// Example: fetch('https://formspree.io/f/your_id', { method: 'POST', body: new FormData(e.target) })
-function submitContact(e) {
+// ===== FORM SUBMISSION (FORMSPREE) =====
+const FORMSPREE_URL = 'https://formspree.io/f/placeholder'; // Reemplazar con URL real de PANH
+
+async function submitToFormspree(e, successMsg) {
   e.preventDefault();
-  showToast('¡Mensaje enviado! Nuestro equipo se comunicará contigo pronto.');
-  e.target.reset();
+  const form = e.target;
+  const btn = form.querySelector('button');
+  const originalText = btn.innerHTML;
+
+  btn.innerHTML = 'Enviando...';
+  btn.disabled = true;
+
+  try {
+    // Si la URL es placeholder, simulamos éxito para la demo
+    if (FORMSPREE_URL.includes('placeholder')) {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    } else {
+      const response = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!response.ok) throw new Error();
+    }
+    showToast(successMsg);
+    form.reset();
+  } catch (err) {
+    showToast('Hubo un error al enviar. Por favor intenta de nuevo.', 'error');
+  } finally {
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+  }
+}
+
+function submitContact(e) {
+  submitToFormspree(e, '¡Mensaje enviado! Nuestro equipo se comunicará contigo pronto.');
 }
 
 function submitAfiliacion(e) {
-  e.preventDefault();
-  showToast('¡Solicitud de afiliación recibida! Te contactaremos en las próximas 24 horas.');
-  e.target.reset();
+  submitToFormspree(e, '¡Solicitud de afiliación recibida! Te contactaremos pronto.');
 }
 
 // ===== ACTIVE NAV STATE =====
 document.addEventListener('DOMContentLoaded', () => {
+  checkCookies();
+  // ... resto del código
+
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a').forEach(link => {
     if (link.getAttribute('href') === currentPath) {
